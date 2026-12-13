@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKu - Toko Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<section id="authPage" class="auth-page">
+    <div class="auth-box">
+        <h1>Shop<span>Ku</span></h1>
+        <p>Belanja mudah dan nyaman</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+            <button id="registerTab" onclick="showAuth('register')">Daftar</button>
+        </div>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required placeholder="Email">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required placeholder="Password">
+
+            <button class="primary-btn">Masuk</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <label>Nama lengkap</label>
+            <input type="text" id="registerName" required placeholder="Nama lengkap">
+
+            <label>Email</label>
+            <input type="email" id="registerEmail" required placeholder="Email">
+
+            <label>Password</label>
+            <input type="password" id="registerPassword" required minlength="6" placeholder="Minimal 6 karakter">
+
+            <button class="primary-btn">Daftar Akun</button>
+        </form>
+
+        <p id="authMessage"></p>
+    </div>
+</section>
+
+<div id="shopPage" class="hidden">
+    <header>
+        <div class="navbar">
+            <h1 class="logo">Shop<span>Ku</span></h1>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#produk">Produk</a>
+                <a href="#tentang">Tentang</a>
+                <button onclick="showOrders()">Pesanan Saya</button>
+            </nav>
+
+            <div class="account-area">
+                <span id="accountName"></span>
+                <button class="logout-btn" onclick="logout()">Keluar</button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    Keranjang (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Belanja Mudah dan Nyaman di ShopKu</h2>
+        <p>Temukan berbagai produk pilihan dengan harga terbaik.</p>
+        <a href="#produk" class="hero-button">Belanja Sekarang</a>
+    </section>
+
+    <section id="produk" class="products-section">
+        <h2>Produk Kami</h2>
+        <input type="search" id="searchInput" placeholder="Cari produk..." oninput="renderProducts()">
+        <div id="productList" class="product-grid"></div>
+    </section>
+
+    <section id="tentang" class="about">
+        <h2>Tentang ShopKu</h2>
+        <p>ShopKu adalah toko online sederhana untuk pengalaman belanja mudah dan nyaman.</p>
+    </section>
+
+    <footer>© 2026 ShopKu. Semua Hak Dilindungi.</footer>
+</div>
+
+<div id="cartOverlay" class="overlay hidden" onclick="closeCart(event)">
+    <div class="panel" onclick="event.stopPropagation()">
+        <button class="close" onclick="toggleCart()">✕</button>
+        <h2>Keranjang Belanja</h2>
+        <div id="cartItems"></div>
+        <h3>Total: <span id="cartTotal">Rp0</span></h3>
+        <button class="primary-btn" onclick="openCheckout()">Checkout</button>
+    </div>
+</div>
+
+<div id="checkoutOverlay" class="overlay hidden">
+    <div class="modal">
+        <button class="close" onclick="closeCheckout()">✕</button>
+        <h2>Checkout</h2>
+
+        <form id="checkoutForm">
+            <label>Nama penerima</label>
+            <input id="buyerName" required>
+
+            <label>Nomor HP</label>
+            <input id="buyerPhone" type="tel" required>
+
+            <label>Alamat lengkap</label>
+            <textarea id="buyerAddress" required></textarea>
+
+            <label>Metode pembayaran</label>
+            <select id="paymentMethod" required>
+                <option value="">Pilih pembayaran</option>
+                <option value="COD">COD</option>
+                <option value="Transfer Bank">Transfer Bank (simulasi)</option>
+                <option value="E-Wallet">E-Wallet (simulasi)</option>
+            </select>
+
+            <div id="checkoutSummary"></div>
+            <button class="primary-btn">Buat Pesanan</button>
+        </form>
+    </div>
+</div>
+
+<div id="ordersOverlay" class="overlay hidden" onclick="closeOrders(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="close" onclick="hideOrders()">✕</button>
+        <h2>Riwayat Pesanan</h2>
+        <div id="ordersList"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
